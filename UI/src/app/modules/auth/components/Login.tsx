@@ -14,8 +14,31 @@ const initialValues = {
 }
 
 export function Login() {
-  window.location.href ="https://localhost:7161";
-  // const {t} = useTranslation()
+   const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;
+   console.log(ssoUrl);
+    window.location.href=ssoUrl;
+ 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ // const {t} = useTranslation()
   // const loginSchema = Yup.object().shape({
   //   email: Yup.string()
   //     .email('Wrong email format')
@@ -158,4 +181,3 @@ export function Login() {
   //     </div>
   //   </form>
   // )
-}

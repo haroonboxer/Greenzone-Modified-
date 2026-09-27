@@ -12,16 +12,17 @@ const SSOCallback = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
+        
         const authenticate = async () => {
             try {
            
-
-                const response = await axios.get(
-                    "http://127.0.0.1:8000/sso/token",
-                    {
-                        withCredentials: true,
-                    }
-                );
+                 
+              const response = await axios.get(
+                `${process.env.REACT_APP_API_URL}sso/token`,
+                {
+                    withCredentials: true,
+                }
+            );
 
                 const token = response.data.token;
 
@@ -35,7 +36,7 @@ const SSOCallback = () => {
                 const decoded = jwtDecode<JwtUserModel>(token);
 
                  
-
+ console.log(decoded)
                 // Make sure the JWT has an expiration
                 if (!decoded.exp) {
                     throw new Error("JWT does not contain an expiration time");
@@ -58,7 +59,7 @@ const SSOCallback = () => {
                 setCurrentUser(decoded);
 
              
-
+                   ;
                 // Navigate to dashboard
                 navigate("/dashboard", { replace: true });
 

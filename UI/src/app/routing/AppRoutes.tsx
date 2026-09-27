@@ -23,53 +23,7 @@ const AppRoutes: FC = () => {
   const {currentUser} = useAuth()
   
   return (
-    // <BrowserRouter basename={PUBLIC_URL}>
-    //   <Routes>
 
-    //     <Route element={<App />}>
-    // {/* SSO Redirect Callback */}
-    //           <Route 
-    //             path='auth/callback' 
-    //             element={<SSOCallback />} 
-    //           />
-  
-    //       <Route path='error/*' element={<ErrorsPage />} />
-
-    //       <Route path='logout' element={<Logout />} />
-
-
-    //       {currentUser ? (<>
-    //           <Route path='/*' element={<PrivateRoutes />} />
-
-    //           <Route 
-    //             index 
-    //             element={<Navigate to='/dashboard' />} 
-    //           /></>) : (
-
-    //         <>
-
-          
-
-    //           {/* Normal Login Page */}
-    //           <Route 
-    //             path='auth/*' 
-    //             element={<AuthPage />} 
-    //           />
-
-
-    //           <Route 
-    //             path='*' 
-    //             element={<Navigate to='/auth' />} 
-    //           />
-
-    //         </>
-
-    //       )}
-
-    //     </Route>
-
-    //   </Routes>
-    // </BrowserRouter>
     <BrowserRouter basename={PUBLIC_URL}>
       <Routes>
 

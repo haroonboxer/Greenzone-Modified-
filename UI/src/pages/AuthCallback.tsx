@@ -7,7 +7,7 @@ export default function AuthCallback()
 
 useEffect(()=>{
 
-
+    
     const params =
     new URLSearchParams(
         window.location.search
@@ -18,7 +18,7 @@ useEffect(()=>{
     params.get("token");
 
 
-
+    
     if(token)
     {
 

@@ -58,33 +58,35 @@ import { useLayout } from '../../core'
 import HeaderUserMenu from '../../../partials/layout/header-menus/HeaderUserMenu'
 import Language from '../../../partials/layout/theme-mode/Language'
 import { useAuth } from '../../../../app/modules/auth'
+import {useTranslation} from 'react-i18next'
+import i18n from '../../../../i18n'
 import axios from 'axios'
 const itemClass = 'ms-1 ms-lg-3'
 const userAvatarClass = 'symbol-35px symbol-md-40px'
 const btnIconClass = 'svg-icon-1'
-
+ 
 const Navbar = () => {
   const { config } = useLayout()
   const { currentUser } = useAuth()
-
- 
+  const {t} = useTranslation()
+ console.log(currentUser);
 
     const handleProvinceSelect =async (e: React.ChangeEvent<HTMLSelectElement>)=>
   {
+      const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;
       const value = e.target.value;
-      //   const response = await axios.get(`api/JumpToOtherProject/${value}`,
-      // {
-      //    withCredentials: true
-      // }
-    // );
-    window.location.href = `https://localhost:7161/Project/JumpBetweenTheProject?projectid=${value}`;
-
- 
-     
+      
+    window.location.href = `${ssoUrl}Project/JumpBetweenTheProject?projectid=${value}`;    
   }
+  console.log('Current language:', i18n.language)
+console.log('Translation:', t('To Main Page'))
   const handleRedirect =()=>
   {
-       window.location.href = "https://localhost:7161/home/Index";
+         const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;
+ 
+
+     window.location.href = `${ssoUrl}home/Index`;
+      //  window.location.href = "https://localhost:7161/home/Index";
   }
   return (
     <div className='app-navbar flex-shrink-0'>
@@ -93,7 +95,7 @@ const Navbar = () => {
         <Language toggleBtnClass={clsx('btn-sm btn-custom')} />
       </div>
           <div className='app-navbar-item ms-3 ms-lg-4'>
-        <button className='btn btn-dark' onClick={handleRedirect}>To Main Page</button>
+        <button className='btn btn-dark' onClick={handleRedirect}> {t('global.ToMainPage')} </button>
       </div>
       {/* PROJECT DROPDOWN */}
        <div className='app-navbar-item ms-3 ms-lg-4'>
@@ -105,11 +107,11 @@ const Navbar = () => {
           <option value='' disabled>
             Select Project
           </option>
-
+        
           {currentUser?.projects?.map((project: any, index: number) => (
             <option
               key={index}
-              value={project.Id}
+              value={project.ids}
             >
               {project.Name}
             </option>

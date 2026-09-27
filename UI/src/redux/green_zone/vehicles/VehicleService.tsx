@@ -60,16 +60,18 @@ const viewVehicle = async (id: number, formData: any) => {
 
 
 const LoadDepartmentName = async (id: string) => {
-    const response = await axios.get(
-        `https://localhost:7161/api/HandlerAPIRequest/LoadUserDepartment?Id=${id}`
+    const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;
+    console.log(id);
+    const response = await axios.get(`${ssoUrl}api/HandlerAPIRequest/LoadUserDepartment?Id=${id}`
     );
 
     return response.data;
 };
 const LoadProvinceName = async (id:number) =>
 {
-        const response = await axios.get(
-        `https://localhost:7161/api/HandlerAPIRequest/LoadUserProvince?id=${id}`
+   const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;
+ 
+        const response = await axios.get(`${ssoUrl}api/HandlerAPIRequest/LoadUserProvince?id=${id}`
     );
     return response.data;
 }

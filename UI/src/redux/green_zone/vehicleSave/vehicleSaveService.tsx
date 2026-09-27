@@ -15,7 +15,7 @@ const store = async (formData: FormData) => {
   const response = await axios.post('api/vehicleSave/store', formData)
   
  
-  return "response"
+  return response
 }
 // const store = async () => {
 //   try {

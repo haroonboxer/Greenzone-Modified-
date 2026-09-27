@@ -149,8 +149,8 @@ class driverController extends Controller
             $driver->created_by         = userid();
             $driver->created_department = departmentId();
             $driver->created_location   = ProvinceId();
-            $driver->creaetd_by_name    = userName();
-
+            $driver->created_by_name    = userName();
+            //return userid() + " " + departmentId() + " " + ProvinceId() + " " + userName();
             $driver->save();
 
             // Handle attachments if provided

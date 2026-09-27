@@ -58,7 +58,9 @@ export const createButton = createAsyncThunk('api/driver/createButton', async (p
 export const storeDriver = createAsyncThunk(
   'api/driver/store',
   async (formData: any, thunkAPI) => {
+    console.log("check");
     try {
+      
       return await driverService.store(formData)
     } catch (error: any) {
       const message =

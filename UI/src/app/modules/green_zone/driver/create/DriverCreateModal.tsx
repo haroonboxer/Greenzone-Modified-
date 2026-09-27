@@ -67,6 +67,7 @@ const DriverCreateModal = ({ show, onHide, onSuccess }: DriverCreateModalProps) 
     onSubmit: async (values) => {
       setLoading(true)
       const formData = new FormData()
+      
       Object.entries(values).forEach(([key, value]) => {
         if (value !== null && key !== 'photo') {
           formData.append(key, value)

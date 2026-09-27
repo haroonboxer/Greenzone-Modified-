@@ -13,6 +13,7 @@ use Firebase\JWT\Key;
 use Illuminate\Support\Facades\Http;
 
 use Illuminate\Support\Facades\Cache;
+use Mpdf\Tag\Q;
 
 class AuthController extends Controller
 {
@@ -71,10 +72,6 @@ class AuthController extends Controller
             ]);
 
 
-            session([
-
-                'react_token' => $laravelToken
-            ]);
 
 
             if (!$userId) {
@@ -89,8 +86,9 @@ class AuthController extends Controller
 
 
 
+            $redirectToReact = env('redirectoToReact');
 
-            return redirect("http://127.0.0.1:3011/auth/callback");
+            return redirect($redirectToReact . "/auth/callback");
         } catch (Exception $ex) {
 
             dd([
@@ -104,6 +102,14 @@ class AuthController extends Controller
      * React calls this endpoint one time
      * to obtain the Laravel JWT.
      */
+    // public function getReactToken(Request $request)
+    // {
+    //     return response()->json([
+    //         'session_id' => session()->getId(),
+    //         'react_token' => session('react_token'),
+    //         'session' => session()->all(),
+    //     ]);
+    // }
     public function getReactToken(Request $request)
     {
 

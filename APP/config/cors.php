@@ -9,9 +9,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
-        'http://127.0.0.1:3011',
-    ],
+    'allowed_origins' => [env('redirectoToReact')],
 
     'allowed_origins_patterns' => [],
 
@@ -55,5 +53,3 @@ return [
     //     'supports_credentials' => false,
 
     // ];
-
- 

@@ -1,7 +1,6 @@
 export const login = (): void => {
 
-    window.location.href =
-    "https://your-sso-url/login?returnUrl=http://localhost:5173/auth/callback";
+    window.location.href ="https://your-sso-url/login?returnUrl=http://localhost:5173/auth/callback";
 
 };
 
