@@ -36,7 +36,7 @@ const SSOCallback = () => {
                 const decoded = jwtDecode<JwtUserModel>(token);
 
                  
- console.log(decoded)
+ 
                 // Make sure the JWT has an expiration
                 if (!decoded.exp) {
                     throw new Error("JWT does not contain an expiration time");

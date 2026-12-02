@@ -15,7 +15,7 @@ const initialValues = {
 
 export function Login() {
    const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;
-   console.log(ssoUrl);
+   
     window.location.href=ssoUrl;
  
 }

@@ -15,9 +15,9 @@ class AuthServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Auth::extend('sso', function ($app, $name, array $config) {
-            return new JwtGuard();
-        });
+        // Auth::extend('sso', function ($app, $name, array $config) {
+        //     return new JwtGuard();
+        // });
 
 
         Gate::before(function ($user, $ability) {

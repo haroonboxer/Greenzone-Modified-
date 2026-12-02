@@ -69,7 +69,7 @@ const Navbar = () => {
   const { config } = useLayout()
   const { currentUser } = useAuth()
   const {t} = useTranslation()
- console.log(currentUser);
+
 
     const handleProvinceSelect =async (e: React.ChangeEvent<HTMLSelectElement>)=>
   {
@@ -78,8 +78,7 @@ const Navbar = () => {
       
     window.location.href = `${ssoUrl}Project/JumpBetweenTheProject?projectid=${value}`;    
   }
-  console.log('Current language:', i18n.language)
-console.log('Translation:', t('To Main Page'))
+ 
   const handleRedirect =()=>
   {
          const ssoUrl = process.env.REACT_APP_SSO_LIVE_SERVER_ADDRESS;

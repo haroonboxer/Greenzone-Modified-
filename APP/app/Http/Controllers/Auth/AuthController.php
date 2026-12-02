@@ -25,6 +25,8 @@ class AuthController extends Controller
      * stores it temporarily in the session,
      * then redirects React.
      */
+
+    // GREENZONE PROJECT
     public function ssoLogin(Request $request)
     {
 
@@ -51,7 +53,7 @@ class AuthController extends Controller
                     'HS256'
                 )
             );
-
+          
             /*
              |--------------------------------------------------------------------------
              | Generate Laravel JWT

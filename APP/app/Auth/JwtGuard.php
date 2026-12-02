@@ -37,7 +37,7 @@ class JwtGuard implements Guard
                 json_encode($decoded),
                 true
             );
-
+                dd($data);
             // Log exactly what Laravel is reading
             logger()->info('JWT DATA', [
                 'data' => $decoded

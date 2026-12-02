@@ -111,12 +111,10 @@ export const storeVehicle = createAsyncThunk(
 )
 
 // View Vehicle
-export const viewVehicle = createAsyncThunk(
-  'api/vehicle/view',
+export const viewVehicle = createAsyncThunk('api/vehicle/view',
   async ({id, formData}: any, thunkAPI) => {
     try {
       const data = await VehicleService.viewVehicle(id, formData)
-     
       return data;
     } catch (error: any) {
       const message =
